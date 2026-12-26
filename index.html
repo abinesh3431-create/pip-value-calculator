@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pip Value Calculator</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
+  .card { max-width: 420px; margin: auto; background: white; padding: 24px; border-radius: 12px; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; }
+  button { width: 100%; padding: 12px; margin-top: 18px; background: #0969da; color: white; border: 0; border-radius: 8px; cursor: pointer; }
+  #result { margin-top: 18px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Pip Value Calculator</h1>
+  <label>Account balance ($)</label>
+  <input id="balance" type="number" value="1000" min="0">
+  <label>Risk (%)</label>
+  <input id="risk" type="number" value="1" min="0" step="0.1">
+  <label>Stop loss (pips)</label>
+  <input id="stopLoss" type="number" value="20" min="1">
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+</div>
+<script>
+function calculate() {
+  const balance = Number(document.getElementById('balance').value);
+  const risk = Number(document.getElementById('risk').value);
+  const stopLoss = Number(document.getElementById('stopLoss').value);
+  const pipValuePerLot = 10;
+  if (balance <= 0 || risk <= 0 || stopLoss <= 0) {
+    document.getElementById('result').textContent = 'Please enter values above 0.';
+    return;
+  }
+  const riskAmount = balance * (risk / 100);
+  const lotSize = riskAmount / (stopLoss * pipValuePerLot);
+  document.getElementById('result').innerHTML =
+    'Risk amount: $' + riskAmount.toFixed(2) + '<br>Lot size: ' + lotSize.toFixed(2) + ' lots';
+}
+</script>
+</body>
+</html>
